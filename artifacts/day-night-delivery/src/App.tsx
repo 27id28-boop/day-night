@@ -174,11 +174,12 @@ function AppContent() {
 
   const currentPath = location.pathname;
 
-  if (location.pathname === "/auth") {
+  if (location.pathname === "/auth" || location.pathname === "/merchant-design-preview") {
     return (
       <Suspense fallback={<div className="min-h-screen bg-[#071A33]" />}>
         <Routes>
           <Route path="/auth" element={<Auth onAuthSuccess={() => navigate("/admin")} />} />
+          <Route path="/merchant-design-preview" element={<MerchantPortal />} />
         </Routes>
       </Suspense>
     );
@@ -329,7 +330,7 @@ function AppContent() {
 export default function App() {
   const skipSplash =
     typeof window !== "undefined" &&
-    (window.location.pathname === "/auth" || new URLSearchParams(window.location.search).has("nosplash"));
+    (window.location.pathname === "/auth" || window.location.pathname === "/merchant-design-preview" || new URLSearchParams(window.location.search).has("nosplash"));
   const [showSplash, setShowSplash] = useState(!skipSplash);
 
   return (
